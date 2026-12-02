@@ -55,10 +55,10 @@
       "source": "自动监测",
       "tasks": [
         {
-          "status": "done",
+          "status": "active",
           "title": "成片《为什么「明天开始」永远不会到》",
           "sessionId": "01a235c8-81ef-7f73-9cea-bd33fab53d6f",
-          "updatedAt": "2026-12-02T08:26:48.821Z"
+          "updatedAt": "2026-12-02T08:57:04.086Z"
         },
         {
           "status": "waiting",
