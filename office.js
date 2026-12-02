@@ -273,7 +273,16 @@ let updateOffice;
 let previous;
 let graphicsError;
 const hosted = !['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
-const snapshotUrl = 'https://raw.githubusercontent.com/l2045515902-pixel/team-office-board/main/data/status.json';
+const snapshotPath = 'l2045515902-pixel/team-office-board/refs/heads/main/data/status.json';
+
+function liveSnapshotUrl() {
+  // GitHub Raw ignores query strings in its cache key. Encode the same path with a fresh spelling.
+  const stamp = Date.now().toString(2).padStart(48, '0');
+  let bit = 0;
+  const path = snapshotPath.replace(/[a-z0-9]/g, char =>
+    stamp[bit++] === '1' ? `%${char.charCodeAt(0).toString(16)}` : char);
+  return `https://raw.githubusercontent.com/${path}`;
+}
 
 async function loadStatus(url) {
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
@@ -284,7 +293,7 @@ async function loadStatus(url) {
 async function refresh() {
   try {
     const data = hosted
-      ? await loadStatus(`${snapshotUrl}?t=${Date.now()}`).catch(error => {
+      ? await loadStatus(liveSnapshotUrl()).catch(error => {
         if (dashboard) throw error;
         return loadStatus('./data/status.json');
       })
