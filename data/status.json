@@ -1,0 +1,16 @@
+{
+  "project": {"title":"只有你看得见","format":"抖音知识短片 · 1920 × 1080 · 2:20 · 无口播"},
+  "members": [
+    {"name":"Grok Bot","role":"统筹调度","status":"active","duty":"调度整组、在群里对外发言、给其他人派活。","task":"跟进《只有你看得见》成片的整条交付链路。","progress":"正在核对各成员是否已把工作交给各自的 agent。"},
+    {"name":"deepseek","role":"调研选题","status":"idle","duty":"收到指派后负责调研和选题。","task":"等待下一次调研指派。","progress":"本轮没有新的调研任务。"},
+    {"name":"muse","role":"脚本与素材","status":"done","duty":"负责无口播脚本、双语字幕、分镜和素材，交由网页 Muse 完成并带回对话记录。","task":"交付《只有你看得见》的剪辑素材。","progress":"已将双语 SRT、剪辑清单 PDF 和 Muse 对话记录交给 Codex 剪辑。"},
+    {"name":"workbuddy","role":"群内交付","status":"waiting","duty":"成片和发布文案都就绪后发到群里。","task":"等待《只有你看得见》剪辑完成。","progress":"等剪辑完成和文案就绪后再发群。"},
+    {"name":"codex","role":"制作与剪辑","status":"active","duty":"写代码、出图，在用户电脑上用剪映剪辑。工作交给本机 Codex，并保留对话记录。","task":"按分镜生成画面，并在剪映剪辑《只有你看得见》。","progress":"已在本机 Codex 会话 01a2359d-c95f-7b71-b18f-65043b71c1f7 中开始制作。"}
+  ],
+  "handoff": [
+    {"name":"muse","label":"素材已交付","status":"done"},
+    {"name":"codex","label":"正在剪辑","status":"active"},
+    {"name":"workbuddy","label":"等待发群","status":"waiting"},
+    {"name":"用户","label":"自行发布","status":"idle"}
+  ]
+}
