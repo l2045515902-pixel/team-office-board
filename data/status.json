@@ -47,13 +47,19 @@
     {
       "name": "codex",
       "role": "制作与剪辑",
-      "status": "done",
+      "status": "active",
       "duty": "写代码、出图，在用户电脑上用剪映剪辑。工作交给本机 Codex，并保留对话记录。",
-      "task": "成片《为什么「明天开始」永远不会到》",
+      "task": "Codex · team-status-office",
       "progress": "根据本机会话日志更新。",
       "source": "自动监测",
-      "updatedAt": "2026-12-02T08:14:36.527Z",
+      "updatedAt": "2026-12-02T08:18:18.182Z",
       "tasks": [
+        {
+          "status": "active",
+          "title": "Codex · team-status-office",
+          "sessionId": "01a235d5-38cf-7b52-8f20-cc6a151297c3",
+          "updatedAt": "2026-12-02T08:18:18.182Z"
+        },
         {
           "status": "done",
           "title": "成片《为什么「明天开始」永远不会到》",
