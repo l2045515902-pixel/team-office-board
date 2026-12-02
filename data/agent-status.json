@@ -7,10 +7,11 @@
     "initial": true
   },
   "deepseek": {
-    "status": "done",
+    "status": "idle",
     "task": "等待下一次调研指派。",
-    "progress": "office-sync-probe-02",
-    "updatedAt": "2026-12-02T08:09:45.311Z"
+    "progress": "本轮没有新的调研任务。",
+    "updatedAt": "2026-12-02T07:25:26.222Z",
+    "initial": true
   },
   "muse": {
     "status": "done",
