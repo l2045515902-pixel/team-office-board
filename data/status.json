@@ -1,16 +1,122 @@
 {
-  "project": {"title":"只有你看得见","format":"抖音知识短片 · 1920 × 1080 · 2:20 · 无口播"},
+  "project": {
+    "title": "只有你看得见",
+    "format": "抖音知识短片 · 1920 × 1080 · 2:20 · 无口播"
+  },
   "members": [
-    {"name":"Grok Bot","role":"统筹调度","status":"active","duty":"调度整组、在群里对外发言、给其他人派活。","task":"跟进《只有你看得见》成片的整条交付链路。","progress":"正在核对各成员是否已把工作交给各自的 agent。"},
-    {"name":"deepseek","role":"调研选题","status":"idle","duty":"收到指派后负责调研和选题。","task":"等待下一次调研指派。","progress":"本轮没有新的调研任务。"},
-    {"name":"muse","role":"脚本与素材","status":"done","duty":"负责无口播脚本、双语字幕、分镜和素材，交由网页 Muse 完成并带回对话记录。","task":"交付《只有你看得见》的剪辑素材。","progress":"已将双语 SRT、剪辑清单 PDF 和 Muse 对话记录交给 Codex 剪辑。"},
-    {"name":"workbuddy","role":"群内交付","status":"waiting","duty":"成片和发布文案都就绪后发到群里。","task":"等待《只有你看得见》剪辑完成。","progress":"等剪辑完成和文案就绪后再发群。"},
-    {"name":"codex","role":"制作与剪辑","status":"active","duty":"写代码、出图，在用户电脑上用剪映剪辑。工作交给本机 Codex，并保留对话记录。","task":"按分镜生成画面，并在剪映剪辑《只有你看得见》。","progress":"已在本机 Codex 会话 01a2359d-c95f-7b71-b18f-65043b71c1f7 中开始制作。"}
+    {
+      "name": "Grok Bot",
+      "role": "统筹调度",
+      "status": "active",
+      "duty": "调度整组、在群里对外发言、给其他人派活。",
+      "task": "跟进《只有你看得见》成片的整条交付链路。",
+      "progress": "正在核对各成员是否已把工作交给各自的 agent。",
+      "updatedAt": "2026-12-02T07:25:26.222Z",
+      "source": "初始记录"
+    },
+    {
+      "name": "deepseek",
+      "role": "调研选题",
+      "status": "idle",
+      "duty": "收到指派后负责调研和选题。",
+      "task": "等待下一次调研指派。",
+      "progress": "本轮没有新的调研任务。",
+      "updatedAt": "2026-12-02T07:25:26.222Z",
+      "source": "初始记录"
+    },
+    {
+      "name": "muse",
+      "role": "脚本与素材",
+      "status": "done",
+      "duty": "负责无口播脚本、双语字幕、分镜和素材，交由网页 Muse 完成并带回对话记录。",
+      "task": "交付《只有你看得见》的剪辑素材。",
+      "progress": "已将双语 SRT、剪辑清单 PDF 和 Muse 对话记录交给 Codex 剪辑。",
+      "updatedAt": "2026-12-02T07:25:26.222Z",
+      "source": "初始记录"
+    },
+    {
+      "name": "workbuddy",
+      "role": "群内交付",
+      "status": "waiting",
+      "duty": "成片和发布文案都就绪后发到群里。",
+      "task": "等待确认《只有你看得见》的群内交付。",
+      "progress": "成片已完成，群内交付结果尚待上报。",
+      "updatedAt": "2026-12-02T07:25:26.222Z",
+      "source": "初始记录"
+    },
+    {
+      "name": "codex",
+      "role": "制作与剪辑",
+      "status": "active",
+      "duty": "写代码、出图，在用户电脑上用剪映剪辑。工作交给本机 Codex，并保留对话记录。",
+      "task": "成片《为什么「明天开始」永远不会到》",
+      "progress": "根据本机会话日志更新。",
+      "source": "自动监测",
+      "updatedAt": "2026-12-02T08:04:24.572Z",
+      "tasks": [
+        {
+          "status": "active",
+          "title": "成片《为什么「明天开始」永远不会到》",
+          "sessionId": "01a235c8-81ef-7f73-9cea-bd33fab53d6f",
+          "updatedAt": "2026-12-02T08:04:24.572Z"
+        },
+        {
+          "status": "active",
+          "title": "Codex · team-status-office",
+          "sessionId": "01a235c8-7a37-72c3-88ca-36e9cf8ad4bc",
+          "updatedAt": "2026-12-02T08:04:22.716Z"
+        },
+        {
+          "status": "done",
+          "title": "看板自动状态",
+          "sessionId": "01a235b8-a5fa-7fe2-9e9f-c0b025e64215",
+          "updatedAt": "2026-12-02T07:50:36.055Z",
+          "result": "team-status-office/RESULT-AUTO-STATUS.md"
+        },
+        {
+          "status": "waiting",
+          "title": "看板发布",
+          "sessionId": "01a235b5-1804-7a61-aca4-939f80dc3de2",
+          "updatedAt": "2026-12-02T07:45:42.604Z",
+          "result": "team-status-office/RESULT-PUBLISH.md"
+        },
+        {
+          "status": "done",
+          "title": "3D 看板制作",
+          "sessionId": "01a235a3-e450-7dd0-bb4b-2ce9a6d20bba",
+          "updatedAt": "2026-12-02T07:27:34.987Z",
+          "result": "team-status-office/RESULT.md"
+        },
+        {
+          "status": "done",
+          "title": "成片《只有你看得见》",
+          "sessionId": "01a2359d-c95f-7b71-b18f-65043b71c1f7",
+          "updatedAt": "2026-12-02T07:27:31.614Z",
+          "result": "douyin-only-you-can-see/export/only-you-can-see.mp4"
+        }
+      ]
+    }
   ],
   "handoff": [
-    {"name":"muse","label":"素材已交付","status":"done"},
-    {"name":"codex","label":"正在剪辑","status":"active"},
-    {"name":"workbuddy","label":"等待发群","status":"waiting"},
-    {"name":"用户","label":"自行发布","status":"idle"}
+    {
+      "name": "muse",
+      "label": "素材已交付",
+      "status": "done"
+    },
+    {
+      "name": "codex",
+      "label": "成片已完成",
+      "status": "done"
+    },
+    {
+      "name": "workbuddy",
+      "label": "等待发群",
+      "status": "waiting"
+    },
+    {
+      "name": "用户",
+      "label": "自行发布",
+      "status": "idle"
+    }
   ]
 }

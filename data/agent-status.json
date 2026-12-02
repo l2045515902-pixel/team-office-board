@@ -1,0 +1,30 @@
+{
+  "Grok Bot": {
+    "status": "active",
+    "task": "跟进《只有你看得见》成片的整条交付链路。",
+    "progress": "正在核对各成员是否已把工作交给各自的 agent。",
+    "updatedAt": "2026-12-02T07:25:26.222Z",
+    "initial": true
+  },
+  "deepseek": {
+    "status": "idle",
+    "task": "等待下一次调研指派。",
+    "progress": "本轮没有新的调研任务。",
+    "updatedAt": "2026-12-02T07:25:26.222Z",
+    "initial": true
+  },
+  "muse": {
+    "status": "done",
+    "task": "交付《只有你看得见》的剪辑素材。",
+    "progress": "已将双语 SRT、剪辑清单 PDF 和 Muse 对话记录交给 Codex 剪辑。",
+    "updatedAt": "2026-12-02T07:25:26.222Z",
+    "initial": true
+  },
+  "workbuddy": {
+    "status": "waiting",
+    "task": "等待确认《只有你看得见》的群内交付。",
+    "progress": "成片已完成，群内交付结果尚待上报。",
+    "updatedAt": "2026-12-02T07:25:26.222Z",
+    "initial": true
+  }
+}

@@ -11,6 +11,7 @@ const get = id => document.getElementById(id);
 const viewport = get('viewport');
 const seats = [[-4.4,-2.25], [0,-2.25], [4.4,-2.25], [-2.4,2.15], [2.4,2.15]];
 let selected = 0;
+const formatTime = value => value ? new Date(value).toLocaleString('zh-CN', { hour12: false }) : '—';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -28,23 +29,31 @@ function indicator(key, label = states[key].label) {
 
 function fillDashboard(data) {
   get('occupancy').textContent = `${data.members.length} 个工位`;
-  get('project-title').textContent = `《${data.project.title}》`;
-  get('format').textContent = data.project.format;
   for (const key of Object.keys(states)) get('legend').append(indicator(key));
-  for (const step of data.handoff) {
-    const row = element('li');
-    const text = element('div');
-    text.append(element('strong', step.name), element('small', step.label));
-    row.style.setProperty('--state', states[step.status].color);
-    row.append(element('i', '', 'dot'), text);
-    get('handoff').append(row);
+  function update(next) {
+    data = next;
+    get('project-title').textContent = `《${data.project.title}》`;
+    get('format').textContent = data.project.format;
+    get('handoff').replaceChildren();
+    for (const step of data.handoff) {
+      const row = element('li');
+      const text = element('div');
+      text.append(element('strong', step.name), element('small', step.label));
+      row.style.setProperty('--state', states[step.status].color);
+      row.append(element('i', '', 'dot'), text);
+      get('handoff').append(row);
+    }
+    tags.forEach((button, index) => {
+      const member = data.members[index];
+      button.style.setProperty('--state', states[member.status].color);
+      button.querySelector('small').textContent = `${member.role} · ${states[member.status].label}`;
+    });
+    select(selected);
   }
   const tags = data.members.map((member, index) => {
     const button = element('button', '', 'tag');
     button.type = 'button';
-    button.style.setProperty('--state', states[member.status].color);
-    button.append(element('i', '', 'dot'), element('strong', member.name),
-      element('small', `${member.role} · ${states[member.status].label}`));
+    button.append(element('i', '', 'dot'), element('strong', member.name), element('small'));
     button.addEventListener('click', () => select(index));
     get('labels').append(button);
     return button;
@@ -54,15 +63,23 @@ function fillDashboard(data) {
     const member = data.members[index];
     tags.forEach((tag, i) => tag.setAttribute('aria-pressed', String(i === index)));
     const fields = element('dl');
-    for (const [label, value] of [['分工',member.duty], ['当前任务',member.task], ['一句话进展',member.progress]]) {
+    for (const [label, value] of [['分工',member.duty], ['当前任务',member.task], ['一句话进展',member.progress],
+      ['状态来源',member.source], ['更新时间',formatTime(member.updatedAt)], ['会话 ID',member.sessionId], ['结果',member.result]]) {
+      if (!value) continue;
       fields.append(element('dt', label), element('dd', value));
     }
-    const status = member.status === 'done' ? '本阶段已完成' : states[member.status].label;
-    get('details').replaceChildren(indicator(member.status, status), element('h3', member.name),
+    if (member.tasks?.length) fields.append(element('dt', '会话记录'));
+    for (const task of member.tasks ?? []) {
+      const row = element('dd');
+      row.append(indicator(task.status), element('div', task.title),
+        element('small', [formatTime(task.updatedAt), task.sessionId, task.result].filter(Boolean).join(' · ')));
+      fields.append(row);
+    }
+    get('details').replaceChildren(indicator(member.status), element('h3', member.name),
       element('p', member.role, 'role'), fields);
   }
-  select(0);
-  return { tags, select };
+  update(data);
+  return { tags, select, update };
 }
 
 function buildOffice(members, { tags, select }) {
@@ -148,6 +165,7 @@ function buildOffice(members, { tags, select }) {
   box(scene,cloth,6.27,.95,2.24,.22,.65,1.9);
   plant(6.3,3.95);
 
+  const statusMaterials = [];
   const groups = seats.map(([x,z],index) => {
     const group = new THREE.Group();
     group.position.set(x,0,z);
@@ -164,7 +182,7 @@ function buildOffice(members, { tags, select }) {
     box(group,frame,0,1.23,-.61,.13,.35,.11);
     box(group,frame,0,1.63,-.63,1.5,.84,.12);
     box(group,'#233536',0,1.64,-.562,1.38,.69,.018);
-    box(group,color,-.38,1.76,-.549,.49,.055,.012,true);
+    const screen = box(group,color,-.38,1.76,-.549,.49,.055,.012,true);
     box(group,'#638079',-.16,1.62,-.548,.93,.025,.012);
     box(group,'#638079',-.33,1.52,-.548,.6,.025,.012);
     box(group,frame,0,1.041,.03,.76,.035,.27);
@@ -175,7 +193,9 @@ function buildOffice(members, { tags, select }) {
     tube(group,frame,1.04,1.31,-.56,.034,.034,.53);
     tube(group,frame,1.04,1.59,-.45,.06,.21,.19);
     tube(group,'#fff1bf',1.04,1.496,-.45,.176,.176,.022,true);
-    tube(group,color,1.12,1.11,.19,.085,.11,.18,true);
+    const lamp = tube(group,color,1.12,1.11,.19,.085,.11,.18,true);
+    statusMaterials.push(screen.material.clone());
+    screen.material = lamp.material = statusMaterials[index];
     tube(group,frame,0,.35,1.34,.09,.09,.56);
     for (let i=0;i<5;i++) {
       const angle = i * Math.PI * .4;
@@ -233,6 +253,14 @@ function buildOffice(members, { tags, select }) {
     draw();
   });
   resize();
+  return members => {
+    members.forEach((member, index) => {
+      const color = states[member.status].color;
+      statusMaterials[index].color.set(color);
+      statusMaterials[index].emissive.set(color);
+    });
+    draw();
+  };
 }
 
 function report(message) {
@@ -240,23 +268,53 @@ function report(message) {
   get('error').hidden = false;
 }
 
-try {
-  const response = await fetch('./data/status.json', {cache:'no-store'});
+let dashboard;
+let updateOffice;
+let previous;
+let graphicsError;
+const hosted = !['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
+const snapshotUrl = 'https://raw.githubusercontent.com/l2045515902-pixel/team-office-board/main/data/status.json';
+
+async function loadStatus(url) {
+  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const data = await response.json();
-  if (data.members.length !== seats.length || [...data.members,...data.handoff].some(item => !Object.hasOwn(states,item.status))) {
-    throw new Error('状态数据需要包含五个工位及有效状态。');
-  }
-  const dashboard = fillDashboard(data);
-  try {
-    buildOffice(data.members,dashboard);
-  } catch (error) {
-    console.error(error);
-    viewport.classList.add('fallback');
-    viewport.querySelector('.toolbar').hidden = true;
-    report('当前浏览器无法渲染 3D 办公室。仍可选择成员查看详情。');
-  }
-} catch (error) {
-  get('details').textContent = '工位数据加载失败';
-  report(`无法读取工位数据。请通过本地服务打开看板。 ${error.message}`);
+  return response.json();
 }
+
+async function refresh() {
+  try {
+    const data = hosted
+      ? await loadStatus(`${snapshotUrl}?t=${Date.now()}`).catch(error => {
+        if (dashboard) throw error;
+        return loadStatus('./data/status.json');
+      })
+      : await loadStatus('./data/status.json');
+    if (data.members.length !== seats.length || [...data.members,...data.handoff].some(item => !Object.hasOwn(states,item.status))) {
+      throw new Error('状态数据需要包含五个工位及有效状态。');
+    }
+    const snapshot = JSON.stringify(data);
+    if (!dashboard) {
+      dashboard = fillDashboard(data);
+      try {
+        updateOffice = buildOffice(data.members,dashboard);
+      } catch (error) {
+        console.error(error);
+        viewport.classList.add('fallback');
+        viewport.querySelector('.toolbar').hidden = true;
+        graphicsError = '当前浏览器无法渲染 3D 办公室。仍可选择成员查看详情。';
+      }
+    } else if (snapshot !== previous) {
+      dashboard.update(data);
+      updateOffice?.(data.members);
+    }
+    previous = snapshot;
+    if (graphicsError) report(graphicsError);
+    else get('error').hidden = true;
+  } catch (error) {
+    if (!dashboard) get('details').textContent = '工位数据加载失败';
+    report(`状态暂时无法刷新，正在重试。 ${error.message}`);
+  } finally {
+    setTimeout(refresh, hosted ? 8000 : 2500);
+  }
+}
+refresh();
