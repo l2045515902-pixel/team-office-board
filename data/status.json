@@ -1,6 +1,6 @@
 {
   "project": {
-    "title": "??????????????",
+    "title": "为什么「明天开始」永远不会到",
     "format": "抖音知识短片 · 1920 × 1080 · 2:20 · 无口播"
   },
   "members": [
@@ -9,9 +9,9 @@
       "role": "统筹调度",
       "status": "active",
       "duty": "调度整组、在群里对外发言、给其他人派活。",
-      "task": "??????????????????????????",
-      "progress": "??????????????????????",
-      "updatedAt": "2026-12-02T08:18:47.041Z",
+      "task": "统筹《为什么「明天开始」永远不会到》交付与风格验收。",
+      "progress": "脚本与双语字幕已交付，正在跟进成片风格验收。",
+      "updatedAt": "2026-12-02T08:19:06.378Z",
       "source": "初始记录"
     },
     {
@@ -29,9 +29,9 @@
       "role": "脚本与素材",
       "status": "done",
       "duty": "负责无口播脚本、双语字幕、分镜和素材，交由网页 Muse 完成并带回对话记录。",
-      "task": "??????????????????????????",
-      "progress": "????????????? Codex?",
-      "updatedAt": "2026-12-02T08:18:47.042Z",
+      "task": "交付《为什么「明天开始」永远不会到》脚本与双语字幕。",
+      "progress": "已将新片脚本和双语字幕交给 Codex。",
+      "updatedAt": "2026-12-02T08:19:06.378Z",
       "source": "初始记录"
     },
     {
@@ -39,21 +39,20 @@
       "role": "群内交付",
       "status": "waiting",
       "duty": "成片和发布文案都就绪后发到群里。",
-      "task": "?????????????????????????",
-      "progress": "????????????",
-      "updatedAt": "2026-12-02T08:18:47.042Z",
+      "task": "等待《为什么「明天开始」永远不会到》达到交付标准。",
+      "progress": "等待通过风格对标的成片。",
+      "updatedAt": "2026-12-02T08:19:06.378Z",
       "source": "初始记录"
     },
     {
       "name": "codex",
       "role": "制作与剪辑",
-      "status": "active",
+      "status": "waiting",
       "duty": "写代码、出图，在用户电脑上用剪映剪辑。工作交给本机 Codex，并保留对话记录。",
-      "task": "Codex · team-status-office",
-      "progress": "根据本机会话日志更新。",
+      "task": "复核《为什么「明天开始」永远不会到》的成片风格。",
+      "progress": "已渲染，风格对标未通过，按约定暂缓交付。",
       "sessionId": "01a235c8-81ef-7f73-9cea-bd33fab53d6f",
       "source": "自动监测",
-      "updatedAt": "2026-12-02T08:18:18.182Z",
       "tasks": [
         {
           "status": "active",
@@ -107,17 +106,17 @@
   "handoff": [
     {
       "name": "muse",
-      "label": "??????????",
+      "label": "脚本与双语字幕已交付",
       "status": "done"
     },
     {
       "name": "codex",
-      "label": "成片已完成",
-      "status": "done"
+      "label": "已渲染，风格未达标，暂缓交付",
+      "status": "waiting"
     },
     {
       "name": "workbuddy",
-      "label": "??????",
+      "label": "等待达标成片",
       "status": "waiting"
     },
     {

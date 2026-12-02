@@ -99,14 +99,16 @@ export async function dashboard({ base, agentReports } = {}) {
   }
   for (const member of base.members) {
     if (member.name === 'codex') {
-      const latest = tasks.find(task => task.status === 'active') ?? tasks[0];
+      const projectTasks = tasks.filter(task => task.title === `成片《${base.project.title}》`
+        && task.sessionId !== member.sessionId);
+      const latest = projectTasks.find(task => task.status === 'active') ?? projectTasks[0];
       Object.assign(member, {
         source: monitorError ? '自动监测（暂不可用）' : '自动监测',
-        status: monitorError ? 'waiting' : latest?.status ?? 'idle',
-        task: latest?.title ?? '等待任务',
-        progress: monitorError ? '暂时无法读取 Codex 会话日志。' : '根据本机会话日志更新。',
+        status: monitorError ? 'waiting' : latest?.status ?? member.status,
+        task: latest?.title ?? member.task,
+        progress: monitorError ? '暂时无法读取 Codex 会话日志。' : latest ? '根据本机会话日志更新。' : member.progress,
         updatedAt: latest?.updatedAt,
-        tasks: [latest, ...tasks.filter(task => task !== latest)].filter(Boolean).slice(0, 10),
+        tasks: latest ? [latest, ...tasks.filter(task => task !== latest)].slice(0, 10) : tasks.slice(0, 10),
       });
     } else {
       const report = reports?.[member.name];
@@ -124,10 +126,6 @@ export async function dashboard({ base, agentReports } = {}) {
         member.source = '初始记录';
       }
     }
-  }
-  const codexStep = base.handoff.find(step => step.name === 'codex');
-  if (tasks.some(task => task.sessionId === '01a2359d-c95f-7b71-b18f-65043b71c1f7' && task.status === 'done')) {
-    Object.assign(codexStep, { status: 'done', label: '成片已完成' });
   }
   return base;
 }
