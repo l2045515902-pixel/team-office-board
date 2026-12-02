@@ -55,16 +55,16 @@
       "source": "自动监测",
       "tasks": [
         {
+          "status": "done",
+          "title": "成片《为什么「明天开始」永远不会到》",
+          "sessionId": "01a235c8-81ef-7f73-9cea-bd33fab53d6f",
+          "updatedAt": "2026-12-02T08:26:48.821Z"
+        },
+        {
           "status": "waiting",
           "title": "Codex · team-status-office",
           "sessionId": "01a235d5-38cf-7b52-8f20-cc6a151297c3",
           "updatedAt": "2026-12-02T08:20:25.677Z"
-        },
-        {
-          "status": "active",
-          "title": "成片《为什么「明天开始」永远不会到》",
-          "sessionId": "01a235c8-81ef-7f73-9cea-bd33fab53d6f",
-          "updatedAt": "2026-12-02T08:20:12.231Z"
         },
         {
           "status": "waiting",
