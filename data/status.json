@@ -17,12 +17,12 @@
     {
       "name": "deepseek",
       "role": "调研选题",
-      "status": "done",
+      "status": "idle",
       "duty": "收到指派后负责调研和选题。",
       "task": "等待下一次调研指派。",
-      "progress": "???? 01a235c8",
-      "updatedAt": "2026-12-02T08:08:44.238Z",
-      "source": "成员上报"
+      "progress": "本轮没有新的调研任务。",
+      "updatedAt": "2026-12-02T07:25:26.222Z",
+      "source": "初始记录"
     },
     {
       "name": "muse",
